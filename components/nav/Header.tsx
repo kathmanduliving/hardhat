@@ -40,7 +40,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="ml-auto flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent"
+          className="ml-auto flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-foreground"
         >
           Cart
           <span className="inline-flex min-w-5 justify-center rounded-full bg-accent px-1.5 text-xs font-semibold text-accent-ink">

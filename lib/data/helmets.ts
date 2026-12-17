@@ -2,8 +2,9 @@ import type { Helmet } from "../types.ts";
 
 /**
  * Dummy catalogue. Read only by `lib/db.ts`, deleted when Supabase lands.
- * `images` is intentionally empty: components fall back to vector art until
- * real product photography exists.
+ * Colourway photos sit on each colour's `image`; colours without one fall
+ * back to vector art. The photos in public/products are AI-generated
+ * stand-ins without brand marks, to be replaced by distributor photography.
  */
 export const helmets: Helmet[] = [
   {
@@ -44,7 +45,7 @@ export const helmets: Helmet[] = [
     images: [],
     sizes: ["S", "M", "L", "XL"],
     colors: [
-      { name: "Nardo Grey", hex: "#8a8f98" },
+      { name: "Nardo Grey", hex: "#8a8f98", image: "/products/ls2-ff353-rapid-street--nardo-grey.jpg" },
       { name: "Racing Red", hex: "#c0392b" },
       { name: "Matte Black", hex: "#1f1f23" },
     ],
@@ -126,9 +127,9 @@ export const helmets: Helmet[] = [
     images: [],
     sizes: ["S", "M", "L", "XL"],
     colors: [
-      { name: "Matte Grey", hex: "#6b6f75" },
-      { name: "Gloss Black", hex: "#131316" },
-      { name: "Rossi Blue", hex: "#2f6fb5" },
+      { name: "Matte Grey", hex: "#6b6f75", image: "/products/agv-k1-s-grey--matte-grey.jpg" },
+      { name: "Gloss Black", hex: "#131316", image: "/products/agv-k1-s-grey--gloss-black.jpg" },
+      { name: "Rossi Blue", hex: "#2f6fb5", image: "/products/agv-k1-s-grey--rossi-blue.jpg" },
     ],
     stock: 5,
     description:
@@ -289,9 +290,9 @@ export const helmets: Helmet[] = [
     images: [],
     sizes: ["M", "L", "XL"],
     colors: [
-      { name: "Dull Grey", hex: "#767a80" },
-      { name: "Cream", hex: "#e8dcc3" },
-      { name: "Gloss Black", hex: "#131316" },
+      { name: "Dull Grey", hex: "#767a80", image: "/products/axor-retro-jet-sportz--dull-grey.jpg" },
+      { name: "Cream", hex: "#e8dcc3", image: "/products/axor-retro-jet-sportz--cream.jpg" },
+      { name: "Gloss Black", hex: "#131316", image: "/products/axor-retro-jet-sportz--gloss-black.jpg" },
     ],
     stock: 14,
     description:

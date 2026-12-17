@@ -17,7 +17,7 @@ export function QuickAdd({ helmet }: { helmet: Helmet }) {
           helmetId: helmet.id,
           slug: helmet.slug,
           name: helmet.name,
-          image: helmet.images[0] ?? "",
+          image: helmet.colors[0].image ?? "",
           colorHex: helmet.colors[0].hex,
           price_npr: helmet.price_npr,
           size: helmet.sizes[0],

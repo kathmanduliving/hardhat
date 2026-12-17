@@ -5,23 +5,31 @@ import type { Helmet } from "@/lib/types.ts";
 import { ProductImage } from "./ProductImage.tsx";
 import { QuickAdd } from "./cart/QuickAdd.tsx";
 
-export function ProductCard({ helmet }: { helmet: Helmet }) {
+export function ProductCard({
+  helmet,
+  eager,
+}: {
+  helmet: Helmet;
+  /** First row of a grid: above the fold, so skip lazy loading. */
+  eager?: boolean;
+}) {
   const onSale =
     helmet.compare_at_npr !== null && helmet.compare_at_npr > helmet.price_npr;
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/60">
+    <article className="group flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-line-strong">
       <Link
         href={`/product/${helmet.slug}`}
         className="relative block aspect-square overflow-hidden rounded-xl bg-background"
       >
         <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
           <ProductImage
-            src={helmet.images[0]}
+            src={helmet.colors[0].image}
             alt={helmet.name}
             seed={`card-${helmet.id}`}
             hex={helmet.colors[0].hex}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            eager={eager}
           />
         </div>
         {helmet.featured && (

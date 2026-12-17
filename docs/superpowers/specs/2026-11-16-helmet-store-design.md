@@ -21,7 +21,31 @@ Market: Nepal. Currency NPR, formatted `NPR 6,399` (`en-IN` grouping, no decimal
 Existing: Next 16 (App Router, `cacheComponents`), React 19, TypeScript,
 Tailwind 4 (`@tailwindcss/turbopack`).
 
-Added: `three`, `@react-three/fiber`, `@react-three/drei`. Nothing else.
+Added: nothing. (A three.js / GLB hero was built and removed — see
+Homepage.)
+
+## Visual system
+
+Light theme, chosen from research across ~100 sites (foreign moto brands,
+premium light-theme retail, Nepali and Indian e-commerce). Tokens live in
+`app/globals.css`:
+
+| Token | Hex | Role |
+|---|---|---|
+| background | #F7F5F0 | warm paper, ~9% below white in luminance |
+| surface | #EDE8DF | warm stone panels and tiles |
+| foreground | #1A1A1C | graphite text, dark bands, selected states |
+| muted | #5E5A53 | secondary text (6.29:1 on paper) |
+| line / line-strong | #DCD5C8 / #8C857A | dividers / control outlines (3.35:1) |
+| accent | #B3122E | deep crimson: CTAs and feature callouts only |
+
+Crimson is Nepal's national colour but darker than the racing red local
+shops use. Orange (Daraz, KTM), green (eSewa) and purple (Khalti) were
+avoided as locally owned. Selected filters and sizes and the Sale badge use
+graphite, so the accent keeps its meaning.
+
+Type: Archivo at its widest (`font-display`, wdth 125) for headings; Geist
+for body.
 
 ## Architecture
 
@@ -32,8 +56,7 @@ app/
   shop/page.tsx       filtered grid (searchParams)
   product/[slug]/page.tsx
 components/
-  hero/Hero3D.tsx     client, dynamic import, ssr:false
-  hero/HelmetModel.tsx
+  HeroPicker.tsx      client, colour-picker hero
   ProductCard.tsx
   HelmetArt.tsx       vector helmet, tinted per product colour
   ProductImage.tsx    photo when one exists, vector art when not
@@ -46,7 +69,6 @@ lib/
   data/helmets.ts     dummy rows
   cart.ts             pure total/merge math
   format.ts           NPR formatter
-public/models/        helmet .glb
 ```
 
 Each unit has one job. Components import `lib/db` only through server
@@ -91,33 +113,33 @@ Catalog: 16 helmets, 5 brands, 4 categories.
 
 Product photography does not exist yet, and the freely licensed stock that
 does exist is crash-test and rider photography, not product shots — a grid of
-it looks broken rather than sparse. So `images` ships empty on every row and
-`components/HelmetArt.tsx` draws a vector helmet tinted with the product's
-colour. `components/ProductImage.tsx` holds the single branch: a photo when
-`images[0]` exists, vector art when it does not. Real photography arrives by
-filling `images`; no component changes, and remote hosts are added to
-`next.config.ts` `images.remotePatterns` at that point.
+it looks broken rather than sparse. So colourways carry AI-generated stand-in
+photos without brand marks (`colors[].image`, files in `public/products/`),
+and the product page labels them illustrative. A colourway without one falls
+back to `components/HelmetArt.tsx`, a vector helmet tinted with its colour.
+`components/ProductImage.tsx` holds the single branch. Distributor
+photography replaces the stand-ins by swapping files; remote hosts go in
+`next.config.ts` `images.remotePatterns` if they are served from elsewhere.
 
 ## Homepage
 
-1. **3D hero** — full-viewport canvas. GLB helmet, slow auto-rotate,
-   drag to orbit (no zoom, no pan), studio HDR environment, contact
-   shadow. Headline + two CTAs overlaid. Scroll pulls the camera back
-   and fades the overlay.
-   - Client component, `dynamic(..., { ssr: false })`. The fallback is
-     `HelmetArt` at hero size, filling the same box, so there is no CLS
-     when the canvas takes over.
-   - `prefers-reduced-motion: reduce`, or no WebGL2 context: render the
-     vector fallback and never mount the canvas. No WebGL cost on weak
-     phones.
-   - Asset: Khronos `DamagedHelmet` GLB (~3.7 MB), CC BY-NC 4.0, attributed in
-     `NOTICE.md`. Non-commercial licence, so it is a development
-     placeholder only — a licensed motorcycle-helmet GLB dropped
-     at the same path replaces it with no code change.
-2. Shop-by-brand tiles (5).
-3. Hot Items — `featured` helmets, same `ProductCard` as the shop grid.
-4. Shop-by-category tiles (4).
-5. Trust strip + footer.
+1. **Colour-picker hero** (`components/HeroPicker.tsx`): a photographed
+   full-face helmet that re-tints as the visitor picks one of five
+   swatches. The paint is pre-lightened to neutral
+   (`public/hero/helmet-base.jpg`) and the swatch colour is multiplied over it
+   through a shell-only mask (`helmet-shell.png`), so shading, visor and trim
+   stay photographic. Each swatch is a real full-face product colourway
+   (`HERO_COLOURWAYS` in `app/page.tsx`), so "View this helmet" always
+   opens the helmet on screen. Swatches are a native radio group; nothing
+   moves unless the visitor acts. Replaced a WebGL helmet the owner found
+   "too much", then a flat vector helmet the owner found "too basic"; this
+   one ships no 3D library.
+2. **Trust band** (graphite): authorised dealer, certification, delivery
+   inside and outside the valley, payment (COD, eSewa, Khalti, card).
+3. Shop-by-brand tiles (5).
+4. Hot Items — `featured` helmets, same `ProductCard` as the shop grid.
+5. Shop-by-category tiles (4).
+6. Footer (graphite).
 
 ## Shop
 
@@ -156,10 +178,6 @@ Drawer: line items, qty steppers, remove, subtotal, disabled
 ## Error handling
 
 - Unknown slug: `notFound()`.
-- GLB fails to load or WebGL is unavailable: an error boundary renders the
-  vector fallback. The page never breaks on a 3D failure. The scene's
-  environment map is built from drei `Lightformer`s rather than a CDN HDRI,
-  so the hero needs no network beyond the GLB itself.
 - Bad `searchParams` values: ignored, fall back to defaults.
 - `localStorage` throws or holds malformed JSON: start with an empty
   cart, never crash.

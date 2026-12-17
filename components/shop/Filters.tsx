@@ -33,7 +33,7 @@ function Pill({
       href={to}
       className={`rounded-full border px-4 py-1.5 text-xs transition-colors ${
         active
-          ? "border-accent bg-accent font-semibold text-accent-ink"
+          ? "border-foreground bg-foreground font-semibold text-background"
           : "border-line text-muted hover:border-foreground hover:text-foreground"
       }`}
     >

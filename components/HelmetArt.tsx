@@ -1,46 +1,53 @@
 /**
  * Vector stand-in for product photography: a full-face shell tinted with the
- * product's colour. Used wherever a helmet has no `images` yet.
+ * product's colour. Used wherever a helmet has no `images` yet, and as the
+ * homepage hero, where the shell re-tints as the visitor picks a colour.
+ *
+ * Drawn for a light page: a soft ground shadow instead of a glow, and a faint
+ * graphite outline so white and silver shells still separate from the paper.
  */
+const TINT = "stop-color 300ms ease";
+
 export function HelmetArt({
   seed,
   hex,
   className,
+  label = "Helmet illustration",
 }: {
   /** Unique per instance — gradient ids must not collide in one document. */
   seed: string;
   hex: string;
   className?: string;
+  label?: string;
 }) {
   const shell = `shell-${seed}`;
   const visor = `visor-${seed}`;
-  const glow = `glow-${seed}`;
 
   return (
     <svg
-      viewBox="0 0 200 200"
+      viewBox="0 0 200 206"
       className={className}
       role="img"
-      aria-label="Helmet illustration"
+      aria-label={label}
     >
       <defs>
-        <radialGradient id={shell} cx="36%" cy="24%" r="78%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="42%" stopColor={hex} />
-          <stop offset="100%" stopColor="#09090b" />
+        <radialGradient id={shell} cx="36%" cy="24%" r="80%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+          {/* stop-color as a style, not an attribute, so the hero re-tint
+              can transition — attribute changes never animate. */}
+          <stop offset="40%" style={{ stopColor: hex, transition: TINT }} />
+          <stop offset="78%" style={{ stopColor: hex, transition: TINT }} />
+          <stop offset="100%" stopColor="#1a1a1c" stopOpacity="0.9" />
         </radialGradient>
         <linearGradient id={visor} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0d0d10" />
-          <stop offset="55%" stopColor="#17171c" />
-          <stop offset="100%" stopColor="#09090b" />
+          <stop offset="0%" stopColor="#23252b" />
+          <stop offset="55%" stopColor="#16171b" />
+          <stop offset="100%" stopColor="#0d0d10" />
         </linearGradient>
-        <radialGradient id={glow} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff5a1f" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#ff5a1f" stopOpacity="0" />
-        </radialGradient>
       </defs>
 
-      <circle cx="100" cy="104" r="92" fill={`url(#${glow})`} />
+      {/* ground shadow */}
+      <ellipse cx="100" cy="196" rx="64" ry="7" fill="#1a1a1c" opacity="0.14" />
 
       {/* shell */}
       <path
@@ -56,24 +63,24 @@ export function HelmetArt({
       <path
         d="M47 90c14-12 92-12 106 0 1 6-1 11-4 13-26-9-72-9-98 0-3-2-5-7-4-13Z"
         fill="#ffffff"
-        opacity="0.16"
+        opacity="0.18"
       />
 
       {/* chin vent */}
-      <rect x="78" y="156" width="44" height="12" rx="6" fill="#09090b" opacity="0.65" />
+      <rect x="78" y="156" width="44" height="12" rx="6" fill="#1a1a1c" opacity="0.55" />
       <rect x="86" y="159" width="28" height="2" rx="1" fill="#ffffff" opacity="0.22" />
 
       {/* brow vents */}
-      <rect x="66" y="56" width="26" height="7" rx="3.5" fill="#09090b" opacity="0.5" />
-      <rect x="108" y="56" width="26" height="7" rx="3.5" fill="#09090b" opacity="0.5" />
+      <rect x="66" y="56" width="26" height="7" rx="3.5" fill="#1a1a1c" opacity="0.42" />
+      <rect x="108" y="56" width="26" height="7" rx="3.5" fill="#1a1a1c" opacity="0.42" />
 
-      {/* shell edge light */}
+      {/* outline, so pale shells hold their edge on the paper background */}
       <path
         d="M100 16c45 0 78 33 78 86 0 33-9 60-26 73-13 10-32 13-52 13s-39-3-52-13c-17-13-26-40-26-73 0-53 33-86 78-86Z"
         fill="none"
-        stroke="#ffffff"
+        stroke="#1a1a1c"
         strokeOpacity="0.14"
-        strokeWidth="1.5"
+        strokeWidth="1.25"
       />
     </svg>
   );

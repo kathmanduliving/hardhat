@@ -1,13 +1,34 @@
 @import "tailwindcss";
 
+/*
+ * Paper, stone and graphite, with one crimson accent.
+ *
+ * - background / surface: warm off-white page and warm-stone panels. The page
+ *   sits about 9% below pure white in luminance, which is what makes long
+ *   browsing comfortable; panels are one tonal step darker, never bordered
+ *   boxes on boxes.
+ * - foreground: graphite rather than black. It is also the dark band colour
+ *   (trust strip, footer) and the fill for selected states and the "Sale"
+ *   badge, so the accent keeps its meaning.
+ * - accent: deep crimson, rationed to primary calls to action and feature
+ *   callouts. Nepal's national colour, but darker than the bright racing red
+ *   local helmet shops use, so it reads premium rather than promotional.
+ *
+ * WCAG 2.x contrast, computed: foreground on background 15.95:1, muted on
+ * background 6.29:1, muted on surface 5.62:1, white on accent 6.90:1, accent
+ * as text on background 6.33:1, line-strong on background 3.35:1 (the 3:1
+ * floor for control outlines such as colour swatches).
+ */
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --surface: #121214;
-  --line: #27272a;
-  --muted: #a1a1aa;
-  --accent: #ff5a1f;
-  --accent-ink: #0a0a0a;
+  --background: #f7f5f0;
+  --surface: #ede8df;
+  --foreground: #1a1a1c;
+  --muted: #5e5a53;
+  --line: #dcd5c8;
+  --line-strong: #8c857a;
+  --accent: #b3122e;
+  --accent-hover: #8e0e24;
+  --accent-ink: #ffffff;
 }
 
 @theme inline {
@@ -15,11 +36,13 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-archivo);
 }
 
 html {
@@ -30,6 +53,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Archivo at its widest: the stretched grotesk of racing liveries. */
+.font-display {
+  font-stretch: 125%;
 }
 
 @media (prefers-reduced-motion: reduce) {

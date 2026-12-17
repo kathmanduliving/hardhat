@@ -11,7 +11,7 @@ export function ProductImage({
   seed,
   hex,
   sizes,
-  priority,
+  eager,
   artClassName = "p-[12%]",
 }: {
   src: string | undefined;
@@ -19,7 +19,8 @@ export function ProductImage({
   seed: string;
   hex: string;
   sizes: string;
-  priority?: boolean;
+  /** Above the fold: load now, not lazily (the LCP image). */
+  eager?: boolean;
   artClassName?: string;
 }) {
   if (src) {
@@ -29,7 +30,7 @@ export function ProductImage({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        loading={eager ? "eager" : undefined}
         className="object-cover"
       />
     );

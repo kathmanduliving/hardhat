@@ -71,12 +71,12 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
         <div className="space-y-3">
           <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-surface">
             <ProductImage
-              src={helmet.images[0]}
+              src={helmet.colors[0].image}
               alt={helmet.name}
               seed={`hero-${helmet.id}`}
               hex={helmet.colors[0].hex}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              priority
+              eager
               artClassName="p-[14%]"
             />
           </div>
@@ -88,7 +88,7 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
                 className="relative aspect-square overflow-hidden rounded-xl border border-line bg-background"
               >
                 <ProductImage
-                  src={helmet.images[1]}
+                  src={c.image}
                   alt={`${helmet.name} in ${c.name}`}
                   seed={`thumb-${helmet.id}-${c.name}`}
                   hex={c.hex}
@@ -98,13 +98,19 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
               </div>
             ))}
           </div>
+          {helmet.colors.some((c) => c.image) && (
+            <p className="text-xs text-muted">
+              Images are illustrative. Graphics and finish may differ slightly
+              from the helmet you receive.
+            </p>
+          )}
         </div>
 
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-accent">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
             {helmet.brand}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display mt-2 text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl">
             {helmet.name}
           </h1>
           <div className="mt-4 flex items-baseline gap-3">

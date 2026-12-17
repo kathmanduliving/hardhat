@@ -1,4 +1,13 @@
-export type HelmetColor = { name: string; hex: string };
+export type HelmetColor = {
+  name: string;
+  hex: string;
+  /**
+   * Photo of this exact colourway. When absent, components draw the vector
+   * helmet tinted with `hex` — never another colour's photo, which would
+   * show the buyer the wrong helmet.
+   */
+  image?: string;
+};
 
 /** Mirrors the future Supabase `helmets` table one-to-one. */
 export type Helmet = {
@@ -11,7 +20,7 @@ export type Helmet = {
   price_npr: number;
   /** Original price when discounted, else null. */
   compare_at_npr: number | null;
-  /** Product photography. Empty today: components fall back to vector art. */
+  /** Extra gallery shots (detail, rear, interior). Colourway photos live on `colors`. */
   images: string[];
   sizes: string[];
   colors: HelmetColor[];

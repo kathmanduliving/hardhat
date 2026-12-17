@@ -50,8 +50,8 @@ async function Results({
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {helmets.map((helmet) => (
-            <ProductCard key={helmet.id} helmet={helmet} />
+          {helmets.map((helmet, i) => (
+            <ProductCard key={helmet.id} helmet={helmet} eager={i < 4} />
           ))}
         </div>
       )}
@@ -75,7 +75,7 @@ function Skeleton() {
 export default function ShopPage({ searchParams }: PageProps<"/shop">) {
   return (
     <div className="mx-auto max-w-7xl px-5 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
         Helmets
       </h1>
       <Suspense fallback={<Skeleton />}>

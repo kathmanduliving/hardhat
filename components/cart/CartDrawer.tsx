@@ -31,14 +31,14 @@ export function CartDrawer() {
         aria-label="Close cart"
         tabIndex={tab}
         onClick={() => setOpen(false)}
-        className={`absolute inset-0 bg-black/70 transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-foreground/40 transition-opacity duration-300 ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
       <aside
         role="dialog"
         aria-label="Shopping cart"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-line bg-surface transition-transform duration-300 ${
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-line bg-background transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >

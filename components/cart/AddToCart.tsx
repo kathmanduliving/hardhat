@@ -23,7 +23,7 @@ export function AddToCart({ helmet }: { helmet: Helmet }) {
               aria-pressed={size === s}
               className={`min-w-12 rounded-lg border px-3 py-2 text-sm transition-colors ${
                 size === s
-                  ? "border-accent bg-accent font-semibold text-accent-ink"
+                  ? "border-foreground bg-foreground font-semibold text-background"
                   : "border-line text-muted hover:border-foreground hover:text-foreground"
               }`}
             >
@@ -46,10 +46,8 @@ export function AddToCart({ helmet }: { helmet: Helmet }) {
               aria-label={c.name}
               aria-pressed={color.name === c.name}
               style={{ backgroundColor: c.hex }}
-              className={`size-9 rounded-full border-2 transition-transform ${
-                color.name === c.name
-                  ? "scale-110 border-accent"
-                  : "border-line hover:scale-105"
+              className={`size-11 rounded-full border border-line-strong ring-offset-2 ring-offset-background transition-shadow ${
+                color.name === c.name ? "ring-2 ring-foreground" : ""
               }`}
             />
           ))}
@@ -64,7 +62,7 @@ export function AddToCart({ helmet }: { helmet: Helmet }) {
             helmetId: helmet.id,
             slug: helmet.slug,
             name: helmet.name,
-            image: helmet.images[0] ?? "",
+            image: color.image ?? "",
             colorHex: color.hex,
             price_npr: helmet.price_npr,
             size,
@@ -72,7 +70,7 @@ export function AddToCart({ helmet }: { helmet: Helmet }) {
             qty: 1,
           })
         }
-        className="w-full rounded-full bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-wider text-accent-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+        className="w-full rounded-full bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-wider text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
       >
         {soldOut ? "Sold out" : "Add to cart"}
       </button>
